@@ -41,11 +41,11 @@ blocks give a pure trend bot almost no trades at all.
 
 | | |
 |---|---|
-| Net PnL | **+$3.53** (dev gate: > $0) |
-| Trades | 156 |
-| Max drawdown | 1.77% (guardrail: ≤ 25%) |
-| Trades per 4-hour block | 28, 28, 20, 20, 26, 34 — no block below 20 |
-| Block PnL | −0.59, −0.64, −2.98, +0.07, −4.82, +14.30 |
+| Net PnL | **+$2.73** (dev gate: > $0) |
+| Trades | 162 |
+| Max drawdown | 1.79% (guardrail: ≤ 25%) |
+| Trades per 4-hour block | 32, 26, 20, 20, 28, 36 — no block below 20 |
+| Block PnL | −1.08, −0.38, −2.82, +0.04, −5.15, +13.94 |
 
 For comparison on the same window: buy-and-hold +$6.39 (1 trade, fails
 the trade guardrail), an EMA-cross trend bot −$91.37 (55 trades), and the

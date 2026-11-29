@@ -27,7 +27,7 @@ two legs carries no directional signal.
 That steady flow is what the race needs: the guardrail is at least 20
 trades on the 240-bar race window, and the dev window's quiet 4-hour
 blocks give a pure trend bot almost no trades at all. On the dev window
-this bot makes +$3.53 net PnL over 156 trades with a 1.77% maximum
+this bot makes +$2.73 net PnL over 162 trades with a 1.79% maximum
 drawdown, and no 4-hour block falls below 20 trades.
 
 Deterministic: no randomness, no wall clock, no network, no files. All
@@ -108,6 +108,12 @@ class Bot:
         if len(self.closes) <= LOOKBACK_BARS:
             return []
 
+        # Rotation cadence is per-bar: advance the counter on every bar,
+        # even while the core is building/exiting (up to 7 bars per flip).
+        # Counting only at-target bars froze it mid-flip, so rotation
+        # never fired on its 23-bar schedule.
+        self.bars_since_rot += 1
+
         # 1) Complete a pending rotation leg first.
         if self.pending == "buy":
             self.pending = None
@@ -151,7 +157,6 @@ class Bot:
             return self._buy_one(state)
 
         # 3) At target: maybe start a rotation cycle.
-        self.bars_since_rot += 1
         if self.rot_enabled and self.bars_since_rot >= ROT_EVERY_BARS:
             if cur > 0:
                 q = self._sell_qty(state, close, cur, 1)
